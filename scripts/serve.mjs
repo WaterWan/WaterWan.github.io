@@ -45,6 +45,10 @@ const server = createServer(async (request, response) => {
     });
     response.end(request.method === "HEAD" ? undefined : body);
   } catch (error) {
+    if (error.code === "EISDIR" && pathname.startsWith("/") && !pathname.startsWith("//") && !pathname.endsWith("/")) {
+      response.writeHead(301, { Location: `${pathname}/` }).end();
+      return;
+    }
     if (error.code === "ENOENT" || error.code === "EISDIR") {
       response.writeHead(404).end("Not found");
       return;

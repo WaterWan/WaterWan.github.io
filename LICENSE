@@ -20,6 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The administrative name data in data/places.json is distributed under the
-upstream WTFPL-2.0 license, reproduced in licenses/administrative-divisions.txt.
+The administrative name data in sanguo/data/places.json is distributed under the
+upstream WTFPL-2.0 license, reproduced in sanguo/licenses/administrative-divisions.txt.
 Linked historical reference materials are not part of this software license.

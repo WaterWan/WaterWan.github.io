@@ -4,7 +4,7 @@ import { createCoverage } from "../js/coverage.js";
 
 const args = process.argv.slice(2);
 if (args.some((arg) => !["--write", "--json"].includes(arg))) {
-  throw new Error("Usage: node scripts/audit.mjs [--write] [--json]");
+  throw new Error("Usage: node sanguo/scripts/audit.mjs [--write] [--json]");
 }
 const index = createGazetteer(JSON.parse(await readFile(new URL("../data/places.json", import.meta.url), "utf8")));
 const report = createCoverage(index);
@@ -22,5 +22,5 @@ if (args.includes("--json")) {
     const gaps = report.entries.filter((entry) => entry.provinceCode === province.code && entry.needsMoreEvidence);
     if (gaps.length) console.log(`${province.name}：${gaps.map((entry) => `${entry.name}[${entry.categoryLabel}]`).join("、")}`);
   }
-  if (args.includes("--write")) console.log("\n已更新 data\\coverage.json");
+  if (args.includes("--write")) console.log("\n已更新 sanguo/data/coverage.json");
 }

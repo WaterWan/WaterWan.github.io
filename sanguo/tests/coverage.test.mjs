@@ -41,7 +41,7 @@ test("all 34 provinces and 333 prefectures have exactly one auditable evidence c
 
 test("published coverage report is reproducible and cannot silently go stale", async () => {
   const saved = JSON.parse(await readFile(new URL("../data/coverage.json", import.meta.url), "utf8"));
-  assert.deepEqual(saved, report, "Run npm run audit:update after changing historical data.");
+  assert.deepEqual(saved, report, "Run npm run sanguo:audit:update after changing historical data.");
 });
 
 test("every atlas-derived city has explicit code/name membership and its own sheet relationship", () => {

@@ -1,17 +1,17 @@
 {
-  "name": "sanguo-place-notes",
+  "name": "waterwan-github-io",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "以现代地名查询公元 262 年的政权、诸国与诸部背景",
+  "description": "WaterWan 的个人站",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "test": "node --test",
-    "audit": "node scripts/audit.mjs",
-    "audit:update": "node scripts/audit.mjs --write"
+    "sanguo:audit": "node sanguo/scripts/audit.mjs",
+    "sanguo:audit:update": "node sanguo/scripts/audit.mjs --write"
   },
   "license": "MIT"
 }
