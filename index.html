@@ -3,199 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f1e7">
-  <meta name="description" content="输入今天的省、市或区县，查阅公元 262 年的魏蜀吴、同时代诸国与诸部。区分政权、族群、官署往来与实际控制，注明史料和参考层级。">
-  <meta name="color-scheme" content="light">
-  <title>三国地名笺｜看见魏蜀吴，也看见同时代的世界</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./js/app.js"></script>
+  <meta name="description" content="WaterWan 的个人站。">
+  <title>WaterWan 的个人站</title>
+  <link rel="canonical" href="https://waterwan.github.io/">
+  <link rel="icon" type="image/svg+xml" href="./assets/waterwan.svg">
+  <script>
+    function openOldSectionLink() {
+      if (!["#query", "#method", "#sources"].includes(location.hash)) return;
+      const destination = new URL("./sanguo/", location.href);
+      destination.search = location.search;
+      destination.hash = location.hash;
+      location.replace(destination);
+    }
+    openOldSectionLink();
+    addEventListener("hashchange", openOldSectionLink);
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #faf9f6;
+      --text: #212822;
+      --muted: #515e55;
+      --accent: #285641;
+      --line: #d6ddd5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #1a1e1b;
+        --text: #eef1eb;
+        --muted: #b5c2b8;
+        --accent: #a6d7b7;
+        --line: #435047;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.65 system-ui, "Microsoft YaHei", sans-serif;
+    }
+
+    main {
+      width: min(38rem, calc(100% - 3rem));
+      margin-inline: auto;
+      padding-block: clamp(3rem, 10vw, 7rem);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.875rem, 5.5vw, 3rem);
+      line-height: 1.25;
+    }
+
+    nav { margin-block-start: 2.75rem; }
+    h2 { margin: 0 0 0.75rem; font-size: 1.125rem; }
+    ul { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--line); }
+    li { border-block-end: 1px solid var(--line); }
+    a { display: block; padding-block: 0.875rem; color: var(--accent); text-decoration: none; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .page-name { font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; }
+    .page-description { display: block; color: var(--muted); }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#query">跳到地名查询</a>
-  <header class="masthead page-width">
-    <a class="brand" href="./" aria-label="三国地名笺，首页">
-      <span class="brand-seal" aria-hidden="true">三<br>国</span>
-      <span>三国地名笺<small>A NOTE ACROSS TIME</small></span>
-    </a>
-    <nav aria-label="主导航">
-      <a href="#query">查地名</a>
-      <a href="#method">如何判断</a>
-      <a href="#sources">资料来源 <span aria-hidden="true">↗</span></a>
+  <main>
+    <h1>WaterWan 的个人站</h1>
+    <nav aria-labelledby="directory">
+      <h2 id="directory">目录</h2>
+      <ul role="list">
+        <li>
+          <a href="./sanguo/">
+            <span class="page-name">三国地名笺</span>
+            <span class="page-description">用今天的地名查找三国时期的历史线索。</span>
+          </a>
+        </li>
+      </ul>
     </nav>
-  </header>
-
-  <main class="page-width" id="main">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="fine-line" aria-hidden="true"></span> 以今日地名，翻一页三国</p>
-        <h1 id="page-title">你的家乡，<br>在<em>三国时代</em>的何处？</h1>
-        <p class="hero-description">从魏蜀吴，到同一时代的诸国与诸部。<br class="desktop-break">写下一个熟悉的地名，读它的历史，也看见答案的边界。</p>
-      </div>
-      <aside class="year-plate" aria-label="固定历史截面：公元262年">
-        <span class="plate-top">定格于 · 公元</span>
-        <strong>262<span>年</span></strong>
-        <div class="reign-names">
-          <span><b class="wei-text">魏</b> 景元三年</span>
-          <span><b class="shu-text">蜀</b> 景耀五年</span>
-          <span><b class="wu-text">吴</b> 永安五年</span>
-        </div>
-        <span class="plate-bottom">三国并立 · 蜀汉尚在</span>
-      </aside>
-    </section>
-
-    <section id="query" class="search-section" aria-labelledby="search-label">
-      <div class="search-topline">
-        <label id="search-label" for="place-query">此刻，你想查哪里？</label>
-        <span>今地名 <span class="quiet-arrow" aria-hidden="true">→</span> 当时格局</span>
-      </div>
-      <form id="search-form" novalidate>
-        <div class="search-row">
-          <div class="input-area">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path>
-            </svg>
-            <input id="place-query" name="place" type="text" role="combobox"
-              aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"
-              aria-haspopup="listbox" aria-describedby="search-help input-error"
-              placeholder="例如：高邮、南京、成都" autocomplete="off"
-              enterkeyhint="search" maxlength="80" spellcheck="false" disabled>
-            <button id="clear-query" class="clear-button" type="button" aria-label="清空地名" hidden>×</button>
-            <ul id="suggestions" class="suggestions" role="listbox" aria-label="匹配的现代地区" hidden></ul>
-          </div>
-          <button id="search-button" class="search-button" type="submit" disabled>
-            <span>查一查</span><span aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <p id="input-error" class="input-error" role="alert" hidden></p>
-        <div class="search-help-row">
-          <p id="search-help">城市看所在地；省、州、地区、盟按整个区域分区说明。同名会请你选择。</p>
-          <span class="key-help" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 选择　<kbd>Enter</kbd> 查询</span>
-        </div>
-      </form>
-      <div class="examples" aria-label="试试这些地名">
-        <span>不妨从这里开始</span>
-        <button type="button" data-query="高邮" disabled>高邮 <span aria-hidden="true">↗</span></button>
-        <button type="button" data-query="扬州" disabled>扬州 <span aria-hidden="true">↗</span></button>
-        <button type="button" data-query="南京" disabled>南京 <span aria-hidden="true">↗</span></button>
-        <button type="button" data-query="成都" disabled>成都 <span aria-hidden="true">↗</span></button>
-        <button type="button" data-query="西安市" disabled aria-label="查询陕西省西安市">西安 <span aria-hidden="true">↗</span></button>
-        <button type="button" data-query="江苏" disabled>江苏全省 <span aria-hidden="true">↗</span></button>
-        <button type="button" data-query="新疆" disabled>新疆诸国 <span aria-hidden="true">↗</span></button>
-        <button type="button" data-query="库车市" disabled>库车 <span aria-hidden="true">↗</span></button>
-        <button type="button" data-query="集安市" disabled>集安 <span aria-hidden="true">↗</span></button>
-        <button type="button" data-query="贵阳市" disabled>贵阳 <span aria-hidden="true">↗</span></button>
-      </div>
-      <div class="data-status-row">
-        <p id="load-status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="load-status-text">正在载入本地名称库…</span></p>
-        <button id="retry-load" type="button" class="text-button" hidden>重新载入</button>
-        <span class="privacy-note">不调用定位 · 查询不上传</span>
-      </div>
-    </section>
-
-    <noscript>
-      <p class="noscript-note">查询需要启用 JavaScript，但不需要账号、定位或外部接口。你仍可阅读下方的判断方法与资料来源。</p>
-    </noscript>
-
-    <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-    <section id="results" class="results" aria-labelledby="result-heading" hidden></section>
-
-    <section class="before-you-search" id="intro-note" aria-label="查阅提示">
-      <span class="note-mark" aria-hidden="true">笺</span>
-      <div>
-        <h2>地名是线索，不是疆界。</h2>
-        <p>一个今地，可能涉及多个政权或诸部。族群活动，也不等于国家疆域。<br class="desktop-break">查到的每条结果，都会说明：涉及谁、依据到哪一级、还有哪里不能确定。</p>
-      </div>
-      <div class="history-key" aria-label="历史实体图例，颜色仅区分类型，不代表疆界">
-        <span><i class="wei-dot" aria-hidden="true"></i>曹魏</span>
-        <span><i class="shu-dot" aria-hidden="true"></i>蜀汉</span>
-        <span><i class="wu-dot" aria-hidden="true"></i>孙吴</span>
-        <span><i class="polity-dot" aria-hidden="true"></i>其他政权</span>
-        <span><i class="peoples-dot" aria-hidden="true"></i>族群 / 诸部</span>
-      </div>
-    </section>
-
-    <section class="method-section" id="method" aria-labelledby="method-heading">
-      <div class="section-heading">
-        <span class="section-index">读 笺 须 知</span>
-        <h2 id="method-heading">比答案更重要的，是它的边界。</h2>
-      </div>
-      <div class="principles">
-        <article>
-          <span class="principle-number">01<span> / 时间</span></span>
-          <h3>同一年代，不止三国</h3>
-          <p>仍以公元 262 年为参照，同时看魏蜀吴之外的政权与诸部。材料若只能支持三世纪背景，会说明年代范围，不挪用后起政权。</p>
-        </article>
-        <article>
-          <span class="principle-number">02<span> / 尺度</span></span>
-          <h3>地点、区域、缺口分别说明</h3>
-          <p>可判断的城市尽量给出明确答案；省、州、地区、盟不拿首府替代全域。直接资料、图域参照和上级粗推分开标注，不把资料未补说成历史本来模糊。</p>
-        </article>
-        <article>
-          <span class="principle-number">03<span> / 留白</span></span>
-          <h3>往来、活动，不等于占领</h3>
-          <p>政权、多个并存国家、族群诸部分开标明。官署、往来关系单列，不能当成全境直接统治；仍无充分证据的地方，继续保留不确定。</p>
-        </article>
-      </div>
-      <details class="coverage-details">
-        <summary>这份名称库覆盖到哪里？<span aria-hidden="true">＋</span></summary>
-        <div class="details-body">
-          <p id="coverage-summary"><strong>34 个省级名称、333 个大陆地级条目、2,850 个县级名称条目。</strong>包含直辖市区县和省直辖县级地区；港澳台暂仅支持省级名称。不收录乡镇、街道，也不把开发区等统计分组当作普通县区。</p>
-          <p>大陆名称来自 <strong>2023 年 6 月 30 日</strong>快照，并非实时行政区划。后来新设、更名或调整的地区可能未收录；目前以简体中文全称或常见去后缀名称查询，不支持拼音、繁简自动转换或古地名反查。</p>
-          <p id="history-counts">历史规则区分直接地方线索、明确列出的年代图域城市清单与整区域综述；没有逐一核验全国县区。名称覆盖数量不是独立考证数量。</p>
-          <div class="audit-note">
-            <p id="audit-counts">全国覆盖审计逐条列出 34 个省级、333 个地级名称的依据类别、对应范围、来源和仍待补充的地方。</p>
-            <p><a href="./data/coverage.json">查看全部 367 条覆盖审计与来源</a>。有图域参照不等于独立地方文献核验；有区域综述也不等于全境逐点核实。</p>
-          </div>
-          <p>新疆展示龟兹、于阗、疏勒、鄯善、车师、乌孙等<strong>代表性诸国</strong>，不把它们合成一个国家；车师合称标为“多个政权”，车师前部另作单个政权。鲜卑、匈奴等部众标为“族群 / 诸部”。官署、朝贡、往来单列，不参与主归属标题。</p>
-          <p>古今地望材料的时间精度不一。考古资料若跨越汉晋或汉唐，只用来辅助找地点；结合时代文献与 262 年地图作粗略参照，不冒称遗址在 262 年的国界已被精确确证。未有可靠细分依据的地方仍保留留白。</p>
-          <p>优先识别完整名称与行政路径；同名时列出选项。例如“西安”也会命中其他城市的西安区，可输入“陕西西安”或“西安市”。前缀只用于提示，不会自动当作答案。</p>
-        </div>
-      </details>
-    </section>
-
-    <section class="sources-section" id="sources" aria-labelledby="sources-heading">
-      <div class="section-heading">
-        <span class="section-index">有 据 可 循</span>
-        <h2 id="sources-heading">材料与方法，摊开来说。</h2>
-      </div>
-      <div class="source-columns">
-        <div>
-          <h3>历史阅读参考</h3>
-          <a class="source-link" href="https://osgeo.cn/map/m0346/" target="_blank" rel="noopener noreferrer">中国三国时期历史地图 · 262 年 <span aria-hidden="true">↗</span></a>
-          <p>作为粗略空间与年代参考。未复制地图图像，也没有使用或宣称拥有精确的历史疆界矢量数据。</p>
-          <a class="source-link" href="https://gaoyou.yangzhou.gov.cn/mlgy/gygk/art/2023/art_0e6f92a8aabf4866a7f571c3911d8552.html" target="_blank" rel="noopener noreferrer">高邮市人民政府 · 历史沿革 <span aria-hidden="true">↗</span></a>
-          <p>用于高邮一带的魏地线索与县建制说明：约 224 年前后县废，不虚构 262 年仍有同名县。</p>
-          <a class="source-link" href="./data/coverage.json">全国城市资料与分图阅读索引 <span aria-hidden="true">↗</span></a>
-          <p>新增政府沿革、地方志及研究机构资料，优先修正混合省份中的明确城市。全部分图均只作阅读链接，本站不复制扫描图或发布来源不明的历史边界数据。</p>
-          <details class="additional-sources">
-            <summary>同时代政权与地望资料（7 项）</summary>
-            <ul>
-              <li><a href="https://zh.wikisource.org/wiki/三國志/卷30" target="_blank" rel="noopener noreferrer">《三国志》卷三十：西域诸国、鲜卑与东夷记载</a></li>
-              <li><a href="https://www.cssn.cn/lsx/lsx_kgx/202212/t20221227_5574454.shtml" target="_blank" rel="noopener noreferrer">中国社会科学网：龟兹故城与库车地望</a></li>
-              <li><a href="https://www.cssn.cn/lsx/slcz/202511/t20251121_5950773.shtml" target="_blank" rel="noopener noreferrer">中国社会科学网：约特干与古于阗都城研究</a></li>
-              <li><a href="http://www.ncha.gov.cn/art/2024/3/25/art_2760_187828.html" target="_blank" rel="noopener noreferrer">国家文物局：喀什莫尔寺与古疏勒线索</a></li>
-              <li><a href="https://www.xjrq.gov.cn/rqxrmzf/c108794/201709/01eca25655974153a56dedcb0c9c4523.shtml" target="_blank" rel="noopener noreferrer">若羌县人民政府：若羌、楼兰与鄯善</a></li>
-              <li><a href="http://www.ncha.gov.cn/art/2024/8/8/art_2791_190646.html" target="_blank" rel="noopener noreferrer">国家文物局：高句丽王城与集安地望</a></li>
-              <li><a href="http://hrczh.cass.cn/sxqy/kgx/202502/t20250228_5853227.shtml" target="_blank" rel="noopener noreferrer">中国历史研究院：东团山—南城子与扶余早期王城</a></li>
-            </ul>
-            <p>时代文献说明当时有哪些政权与部众；地望和考古研究辅助联系今地，不一律当作精确到 262 年的实控疆界证据。出处和适用范围也随具体结果列出。</p>
-          </details>
-        </div>
-        <div>
-          <h3>现代名称来源</h3>
-          <a class="source-link" href="https://github.com/modood/Administrative-divisions-of-China/tree/c49d495b40ac73eb1a66f6eeae5f8fd10696f035" target="_blank" rel="noopener noreferrer">Administrative-divisions-of-China <span aria-hidden="true">↗</span></a>
-          <p>上游注明依据国家统计局 2023 年数据；固定到提交 <code>c49d495</code>，按 WTFPL-2.0 分发。统计用名称不等同于民政正式建制名录。</p>
-          <p><a href="./data/provenance.json">查看数据版本与校验值</a> · <a href="./licenses/administrative-divisions.txt">查看上游许可</a></p>
-          <p class="source-footnote">名称数据与历史判断分开维护。本站为学习性参考，不是历史 GIS、行政依据或精确疆域复原。</p>
-        </div>
-      </div>
-    </section>
   </main>
-
-  <footer class="footer page-width">
-    <span>三国地名笺 <span class="footer-dot" aria-hidden="true">·</span> 今地寻古，不以今界定古疆。</span>
-    <a href="https://github.com/WaterWan/WaterWan.github.io" target="_blank" rel="noopener noreferrer">开源于 GitHub <span aria-hidden="true">↗</span></a>
-  </footer>
 </body>
 </html>

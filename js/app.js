@@ -128,10 +128,10 @@ function showPlace(place) {
   const copy = node("div", "answer-copy");
   copy.append(node("h3", "answer-title", view.answer), node("p", "answer-summary", record.summary));
   if (view.backgroundAnswer) {
-    copy.prepend(node("p", "background-answer", `下方只是上级背景：${view.backgroundAnswer}`));
+    copy.prepend(node("p", "background-answer", `上级地区背景：${view.backgroundAnswer}`));
   }
   if (record.ancientName) {
-    copy.append(node("p", "ancient-clue", `参考区域的古地名线索：${record.ancientName}`));
+    copy.append(node("p", "ancient-clue", `古地名线索：${record.ancientName}`));
   }
   answerRow.append(stamp, copy);
   results.append(answerRow);
@@ -147,7 +147,7 @@ function showPlace(place) {
   for (const [label, value] of [
     ["判断依据", view.methodLabel],
     ["参考尺度", view.evidenceLabel],
-    ["参考范围，不是今日全境", record.scope],
+    ["参考范围", record.scope],
   ]) {
     const item = node("div");
     item.append(node("dt", "", label), node("dd", "", value));
@@ -309,18 +309,18 @@ async function loadData() {
     const audit = createCoverage(index);
     const prefectures = audit.summary.auditedPrefectures;
     document.querySelector("#audit-counts").textContent =
-      `全国 ${audit.summary.totalAudited} 条省级／地级审计：地级有 ${prefectures["local-evidence"]} 条直接地点资料、${prefectures["atlas-region"]} 条图域参照、${prefectures["regional-overview"]} 条区域综述、${prefectures["parent-fallback"]} 条上级回退、${prefectures["reviewed-gap"]} 条已检查但仍待核。`;
+      `资料索引涵盖 ${audit.summary.totalAudited} 个省级和地级地区。地级地区中，${prefectures["local-evidence"]} 个有地方资料、${prefectures["atlas-region"]} 个有地图参照、${prefectures["regional-overview"]} 个有区域综述、${prefectures["parent-fallback"]} 个只有上级地区资料、${prefectures["reviewed-gap"]} 个仍待考。`;
     document.querySelector("#history-counts").textContent =
-      `共 ${audit.summary.explicitPlaceRules} 条明确的地点／区域规则，包含 ${audit.summary.curatedLocalEntries} 条特别地点与待核说明、${audit.summary.countyAnchors} 个独立县级地点条目。不同证据类型分开计数，不把名称库大小当作核验数量。`;
+      `有 ${audit.summary.explicitPlaceRules} 个地点或区域附有专门说明，其中包括 ${audit.summary.countyAnchors} 个县级地点。`;
     loadStatus.className = "is-ready";
-    loadStatusText.textContent = `${index.counts.province} 个省级名称 · ${index.counts.prefecture} 个大陆地级条目 · 名称快照 2023.06`;
+    loadStatusText.textContent = `${index.counts.province} 个省级名称 · ${index.counts.prefecture} 个大陆地级名称 · 截至 2023 年 6 月`;
     input.disabled = false;
     searchButton.disabled = false;
     for (const button of exampleButtons) button.disabled = false;
   } catch (error) {
     console.error("行政名称库载入失败：", error);
     loadStatus.className = "is-error";
-    loadStatusText.textContent = "名称库未能载入。请检查网络后重试；本页需要通过网站地址而非直接打开 HTML 文件运行。";
+    loadStatusText.textContent = "地名库未能载入，请检查网络后重试。";
     retryButton.hidden = false;
     announce("名称库载入失败，查询暂不可用。请使用重新载入按钮重试。");
   } finally {

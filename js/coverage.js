@@ -44,7 +44,7 @@ export function createCoverage(index) {
   return {
     referenceYear: REFERENCE_YEAR,
     nameSnapshot: "2023-06-30",
-    note: "覆盖审计不等于逐地考证。直接资料、图域参照、区域综述、上级粗推与已检查的缺口分别计数。城市取所在地，省/州/地区/盟保留整个区域视角；县级不在367条审计行中。",
+    note: "索引涵盖省级和地级地区，并列出各地的资料和参考范围。城市以所在地为参考，省、州、地区和盟按整个区域整理。",
     summary: {
       administrativeNames: index.counts,
       auditedProvinces: evidenceCounts.province,

@@ -31,7 +31,7 @@ const server = createServer(async (request, response) => {
     response.writeHead(403).end("Forbidden");
     return;
   }
-  const file = resolve(root, `.${pathname === "/" ? "/index.html" : pathname}`);
+  const file = resolve(root, `.${pathname.endsWith("/") ? `${pathname}index.html` : pathname}`);
   if (!file.startsWith(root.endsWith(sep) ? root : root + sep)) {
     response.writeHead(403).end("Forbidden");
     return;
